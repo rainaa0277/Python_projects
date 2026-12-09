@@ -1,0 +1,23 @@
+# Python virtual environments
+venv/
+venv_contactbook/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Personal contact data
+data/contact_book.csv
+
+# Environment variables and secrets
+.env
+*.pem
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
