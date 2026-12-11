@@ -1,0 +1,9 @@
+#Python virtual environments
+venv_*
+
+#python cache
+__pycache__
+*_pyc
+
+#tracker data
+tracker.csv
