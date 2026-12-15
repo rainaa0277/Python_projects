@@ -46,7 +46,7 @@ restaurant_management/
 Clone the repository:
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/rainaa0277/Python_projects.git
 cd restaurant_management
 ```
 
