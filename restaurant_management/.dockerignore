@@ -1,0 +1,31 @@
+# Python virtual environments
+venv/
+venv_foodapp/
+.venv/
+.env
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+
+# .py files
+customer.py
+main.py
+
+
+# Git files
+.git/
+.gitignore
+
+# IDE/editor settings
+.vscode/
+.idea/
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+
+# data
+customer_data.csv
+

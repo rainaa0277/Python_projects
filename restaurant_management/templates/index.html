@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Hub</title>
+</head>
+
+<body>
+
+    <h1>FOOD HUB - Restaurant Management</h1>
+
+    <h2>Today's Menu</h2>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>ID</th>
+            <th>Item</th>
+            <th>Category</th>
+            <th>Price</th>
+        </tr>
+
+        {% for id, item in menu_items.items() %}
+            {% if item.available %}
+            <tr>
+                <td>{{ id }}</td>
+                <td>{{ item.item.title() }}</td>
+                <td>{{ item.category.title() }}</td>
+                <td>₹{{ item.price }}</td>
+            </tr>
+            {% endif %}
+        {% endfor %}
+    </table>
+
+    {% if message %}
+        <h3>{{ message }}</h3>
+    {% endif %}
+
+    {% if order_complete %}
+
+        <h2>Order Confirmation</h2>
+
+        <p>Customer: {{ order_complete.customer.customer_name }}</p>
+        <p>Phone: {{ order_complete.customer.phone_number }}</p>
+
+        <h3>Order Details</h3>
+
+        <table border="1" cellpadding="10">
+            <tr>
+                <th>Item</th>
+                <th>Quantity</th>
+                <th>Unit Price</th>
+                <th>Total</th>
+            </tr>
+
+            {% for item in order_complete.cart %}
+            <tr>
+                <td>{{ item.item.title() }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>₹{{ item.unit_price }}</td>
+                <td>₹{{ item.total }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <h3>Total Bill: ₹{{ order_complete.total_bill }}</h3>
+
+        <h3>Payment received. Thank you!</h3>
+        <p>We are processing your order.</p>
+
+        <a href="/">Start New Order</a>
+
+    {% elif not customer %}
+
+        <h2>Start Your Order</h2>
+
+        <form method="POST">
+
+            <input type="hidden" name="action" value="start">
+
+            <label>Phone Number:</label>
+            <input type="text" name="phone_number" required>
+
+            <br><br>
+
+            <label>Customer Name:</label>
+            <input type="text" name="customer_name">
+
+            <br><br>
+
+            <button type="submit">Order</button>
+
+        </form>
+
+        <form method="POST">
+            <button type="submit" name="action" value="exit">
+                Exit
+            </button>
+        </form>
+
+    {% else %}
+
+        <h2>Welcome, {{ customer.customer_name.title() }}</h2>
+
+        <h2>Add Items to Your Order</h2>
+
+        <form method="POST">
+
+            <input type="hidden" name="action" value="add">
+
+            <label>Item ID:</label>
+            <input type="text" name="item_id" required>
+
+            <br><br>
+
+            <label>Quantity:</label>
+            <input type="number" name="quantity" min="1" required>
+
+            <br><br>
+
+            <button type="submit">Add to Cart</button>
+
+        </form>
+
+        {% if cart %}
+
+            <h2>Your Cart</h2>
+
+            <table border="1" cellpadding="10">
+
+                <tr>
+                    <th>Item</th>
+                    <th>Quantity</th>
+                    <th>Unit Price</th>
+                    <th>Total</th>
+                </tr>
+
+                {% for item in cart %}
+                <tr>
+                    <td>{{ item.item.title() }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>₹{{ item.unit_price }}</td>
+                    <td>₹{{ item.total }}</td>
+                </tr>
+                {% endfor %}
+
+            </table>
+
+            <h3>
+                Current Bill: ₹{{ cart | sum(attribute='total') }}
+            </h3>
+
+            <form method="POST">
+                <input type="hidden" name="action" value="checkout">
+                <button type="submit">Checkout</button>
+            </form>
+
+        {% endif %}
+
+        <form method="POST">
+            <button type="submit" name="action" value="exit">
+                Exit
+            </button>
+        </form>
+
+    {% endif %}
+
+</body>
+</html>
