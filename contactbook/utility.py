@@ -1,8 +1,6 @@
 from datetime import date, datetime
-import csv
 import os
 import pandas as pd
-import sys
 
 CONTACT_BOOK_CSV_PATH = os.path.join(
     os.path.dirname(__file__),

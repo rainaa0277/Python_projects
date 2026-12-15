@@ -33,16 +33,3 @@ while True:
         
     else:
         print("Invalid option!! Choose again.")
-
-    
-    
-
-
-
-
-
-
-
-
-#ask user which CRUD operation he wants to perfrom 
-
