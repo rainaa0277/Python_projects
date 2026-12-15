@@ -74,24 +74,35 @@ Start the Flask application:
 python app.py
 ```
 
-## Run Using Docker
+## Docker Hub Deployment
 
-Build the Docker image:
+The application is containerized using Docker and the image is available on Docker Hub.
+
+| Property | Value |
+|---|---|
+| Docker Hub Repository | `rishabraina2/restaurant-management` |
+| Image Tag | `v2` |
+
+### Pull the Docker Image
 
 ```bash
-docker build -t restaurant-management:v1 .
-```
+docker pull rishabraina2/restaurant-management:v2
 
-Run the container:
+### Run the Container
 
 ```bash
-docker run -d -p 5000:5000 --name restaurant-management restaurant-management:v1
+docker run -d -p 5000:5000 --name restaurant_mgmt_app rishabraina2/restaurant-management:v2
 ```
 
-Open:
+### Access the Application
 
+Open the following URL in your browser:
 ```text
 http://localhost:5000
+
+For an EC2 deployment, access it using:
+```text
+http://YOUR_EC2_PUBLIC_IP:5000
 ```
 
 ## Future Improvements
