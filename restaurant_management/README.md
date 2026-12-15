@@ -1,0 +1,102 @@
+# Restaurant Management System
+
+A beginner-friendly Restaurant Management application built using Python and Flask. The application allows customers to browse the menu, register using their phone number, add food items to a cart, and complete an order.
+
+## Application Preview
+
+![Restaurant Management Application](screenshots/UI.png)
+
+## Features
+
+- Display available food items and their prices.
+- Register new customers using their phone numbers.
+- Identify existing customers using stored customer records.
+- Add food items and quantities to a shopping cart.
+- Calculate the total bill.
+- Complete the checkout process.
+- Store customer information in a CSV file.
+
+## Technologies Used
+
+- Python
+- Flask
+- HTML
+- CSV
+- Docker
+- Gunicorn
+
+## Project Structure
+
+```text
+restaurant_management/
+├── app.py
+├── main.py
+├── menu.py
+├── customers.py
+├── requirements.txt
+├── Dockerfile
+├── templates/
+├── data/
+├── screenshots/
+└── README.md
+```
+
+## Run Locally
+
+Clone the repository:
+
+```bash
+git clone YOUR_REPOSITORY_URL
+cd restaurant_management
+```
+
+Create and activate a virtual environment:
+
+```bash
+python -m venv venv_foodapp
+```
+
+Windows:
+
+```powershell
+.\venv_foodapp\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Start the Flask application:
+
+```bash
+python app.py
+```
+
+## Run Using Docker
+
+Build the Docker image:
+
+```bash
+docker build -t restaurant-management:v1 .
+```
+
+Run the container:
+
+```bash
+docker run -d -p 5000:5000 --name restaurant-management restaurant-management:v1
+```
+
+Open:
+
+```text
+http://localhost:5000
+```
+
+## Future Improvements
+
+- Integrate a database such as MySQL.
+- Add order history.
+- Implement payment integration.
+- Add restaurant administrator functionality.
