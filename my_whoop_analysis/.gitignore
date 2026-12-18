@@ -1,0 +1,6 @@
+venv_whoop
+.env
+*.pyc
+__pycache__/
+whoop_tokens.json
+/data
