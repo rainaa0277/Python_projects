@@ -32,6 +32,7 @@ with server_engine.begin() as conn:
 db_engine = create_engine(f"mysql+pymysql://{MYSQL_USER}:{MYSQL_PASSWORD}@{MYSQL_HOST}:{MYSQL_PORT}/{MYSQL_DB}")
 
 
+
 #first get data from meteo api
 OPEN_METEO_WEATHER_URL = "https://api.open-meteo.com/v1/forecast"
 
@@ -49,15 +50,12 @@ CITY = {
 def get_temperature_status(input_temp):
 	if input_temp is None:
 		return "Unknown"
-	elif float(input_temp) > 30:
-		return "Hot"
-	elif float(input_temp) < 14:
+	elif float(input_temp) < 5:
+		return "Freezing"
+	elif float(input_temp) >= 5 and float(input_temp) < 15 :
 		return "Cold"
-	elif float(input_temp) < 0:
-			return "Freezing"
 	else:
-		return "Normal"
-
+		return "Hot"
 
 def get_humidity_status(input_humidity):
 	if input_humidity is None:
@@ -117,7 +115,7 @@ while True:
 		print(df)
 		logging.debug("df:----> %s",df)
 		
-			
+
 		# here we will insert the records into mysql
 		df.to_sql(name="weather_data_2026",con=db_engine,if_exists="append",index=False)
 
@@ -126,10 +124,9 @@ while True:
 		# print("After clearning rows:\n",rows)
 
 		##############################################
-		
-		
+
 		#wait for 20sec before the next fetch
-		time.sleep(5)
+		time.sleep(900)
 	
 	except requests.exceptions.RequestException as err:
 		logging.debug("Something wrong: ", err)
@@ -137,6 +134,10 @@ while True:
 	except KeyboardInterrupt:
 		logging.debug("Keyboard Interrupt. Exiting Program!!")
 		sys.exit()
+	
+
+#now I have to generate an excel report
+#And integrate LLM
 
 
 
