@@ -1,0 +1,10 @@
+#exclude logs
+/logs
+
+
+#ignore virtual env
+/venv_vault
+
+
+#ignore temporary script
+test.py
